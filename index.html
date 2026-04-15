@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+	<title>Чистое дыхание | Влияние табачного дыма на организм</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		:root {
+			--bg-dark: #1e2a32;
+			--bg-light: #eef2f5;
+			--card-bg: #ffffff;
+			--text-main: #1e2a32;
+			--text-gray: #4a5b6b;
+			--blue-accent: #2c5a6e;
+			--blue-dark: #1a3a48;
+			--border-light: #d0d9e2;
+			--shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+			background: var(--bg-light);
+			color: var(--text-main);
+			line-height: 1.5;
+			min-height: 100vh;
+			overflow-x: hidden;
+		}
+
+		body.menu-open {
+			overflow: hidden;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		#preloader {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(--bg-light);
+			z-index: 10000;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: opacity 0.4s;
+		}
+		#preloader.hidden {
+			opacity: 0;
+			visibility: hidden;
+		}
+		.loader {
+			width: 48px;
+			height: 48px;
+			border: 3px solid #cbd8e4;
+			border-top-color: var(--blue-accent);
+			border-radius: 50%;
+			animation: spin 0.7s linear infinite;
+		}
+		@keyframes spin {
+			to { transform: rotate(360deg); }
+		}
+
+		header {
+			background: var(--bg-dark);
+			color: white;
+			padding: 12px 0;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+		}
+
+		.header-content {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+
+		.logo h1 {
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: -0.3px;
+			color: white;
+		}
+		.logo p {
+			color: #8aa4b8;
+			font-size: 0.7rem;
+			margin-top: 2px;
+		}
+
+		nav ul {
+			display: flex;
+			list-style: none;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin: 0;
+		}
+
+		nav a {
+			color: white;
+			text-decoration: none;
+			padding: 8px 18px;
+			border-radius: 30px;
+			transition: all 0.2s ease;
+			font-weight: 500;
+			background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			font-size: 0.9rem;
+			display: inline-block;
+			white-space: nowrap;
+		}
+
+		nav a:hover,
+		nav a.active {
+			background: var(--blue-accent);
+			transform: translateY(-2px);
+			border-color: transparent;
+		}
+
+		.menu-toggle {
+			display: none;
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			cursor: pointer;
+			padding: 10px;
+			flex-direction: column;
+			gap: 5px;
+			border-radius: 8px;
+			align-items: center;
+			justify-content: center;
+			width: 46px;
+			height: 46px;
+			flex-shrink: 0;
+		}
+
+		.menu-toggle span {
+			display: block;
+			width: 24px;
+			height: 3px;
+			background-color: white;
+			border-radius: 3px;
+			transition: 0.3s;
+		}
+
+		.menu-toggle.active span:nth-child(1) {
+			transform: rotate(45deg) translate(5px, 5px);
+		}
+		.menu-toggle.active span:nth-child(2) {
+			opacity: 0;
+		}
+		.menu-toggle.active span:nth-child(3) {
+			transform: rotate(-45deg) translate(5px, -6px);
+		}
+
+		.page {
+			background: var(--card-bg);
+			border-radius: 24px;
+			padding: 38px 44px;
+			margin: 30px 0;
+			box-shadow: var(--shadow-md);
+			scroll-margin-top: 85px;
+			transition: box-shadow 0.2s;
+		}
+		.page:hover {
+			box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+		}
+
+		h2 {
+			color: var(--bg-dark);
+			font-size: 1.8rem;
+			margin-bottom: 24px;
+			padding-bottom: 10px;
+			border-bottom: 2px solid var(--blue-accent);
+		}
+		h3 {
+			color: var(--blue-accent);
+			font-size: 1.4rem;
+			margin: 28px 0 16px;
+		}
+		p {
+			margin-bottom: 18px;
+			font-size: 1rem;
+			color: var(--text-gray);
+			line-height: 1.6;
+		}
+		ul, ol {
+			margin-left: 24px;
+			margin-bottom: 22px;
+		}
+		li {
+			margin-bottom: 8px;
+			font-size: 0.98rem;
+			color: var(--text-gray);
+		}
+
+		.info-card {
+			background: #f5f7fa;
+			border-radius: 18px;
+			padding: 20px 24px;
+			margin-bottom: 20px;
+			border-left: 4px solid var(--blue-accent);
+		}
+		.info-card h4 {
+			font-size: 1.2rem;
+			color: var(--bg-dark);
+			margin-bottom: 10px;
+		}
+
+		.stats-row {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+			gap: 20px;
+			margin: 32px 0;
+		}
+		.stat-item {
+			background: #f5f7fa;
+			border-radius: 18px;
+			padding: 22px 12px;
+			text-align: center;
+		}
+		.stat-number {
+			font-size: 2.2rem;
+			font-weight: 700;
+			color: var(--blue-accent);
+		}
+		.stat-label {
+			font-size: 0.85rem;
+			color: var(--text-gray);
+			margin-top: 8px;
+		}
+
+		.step-list {
+			list-style: none;
+			counter-reset: step;
+			margin-left: 0;
+		}
+		.step-list li {
+			counter-increment: step;
+			background: #f5f7fa;
+			margin-bottom: 12px;
+			padding: 14px 18px;
+			border-radius: 16px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+		.step-list li::before {
+			content: counter(step);
+			background: var(--blue-accent);
+			color: white;
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.8rem;
+			font-weight: bold;
+			flex-shrink: 0;
+		}
+
+		.timeline {
+			background: #f5f7fa;
+			border-radius: 20px;
+			padding: 20px;
+			margin: 25px 0;
+		}
+		.timeline-row {
+			display: flex;
+			align-items: baseline;
+			gap: 15px;
+			padding: 12px 0;
+			border-bottom: 1px solid var(--border-light);
+		}
+		.timeline-row:last-child {
+			border-bottom: none;
+		}
+		.timeline-time {
+			font-weight: 700;
+			color: var(--blue-accent);
+			min-width: 100px;
+			font-size: 0.9rem;
+		}
+
+		footer {
+			text-align: center;
+			margin-top: 50px;
+			padding: 28px 20px;
+			color: var(--text-gray);
+			font-size: 0.85rem;
+			border-top: 1px solid var(--border-light);
+		}
+
+		@media (max-width: 900px) {
+			.menu-toggle {
+				display: flex;
+			}
+			nav ul {
+				display: none;
+				flex-direction: column;
+				width: 100%;
+				background: rgba(30, 42, 50, 0.98);
+				backdrop-filter: blur(12px);
+				position: absolute;
+				top: 100%;
+				left: 0;
+				padding: 20px 24px;
+				box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+				border-top: 1px solid rgba(255, 255, 255, 0.1);
+				z-index: 99;
+				border-radius: 0 0 20px 20px;
+				margin: 0;
+			}
+			nav ul.active {
+				display: flex;
+				animation: slideDown 0.3s ease;
+			}
+			@keyframes slideDown {
+				from {
+					opacity: 0;
+					transform: translateY(-15px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			nav ul li {
+				width: 100%;
+			}
+			nav a {
+				display: block;
+				width: 100%;
+				text-align: center;
+				border-radius: 40px;
+				margin-bottom: 10px;
+				background: rgba(255, 255, 255, 0.08);
+				padding: 12px;
+				font-size: 1rem;
+				white-space: normal;
+			}
+			.header-content {
+				position: relative;
+			}
+			.logo h1 {
+				font-size: 1.3rem;
+				margin-right: 15px;
+				max-width: calc(100% - 70px);
+			}
+			.page {
+				padding: 28px 22px;
+				margin: 20px 0;
+			}
+			h2 {
+				font-size: 1.6rem;
+			}
+		}
+
+		@media (max-width: 600px) {
+			.container {
+				padding: 0 15px;
+			}
+			.page {
+				padding: 22px 18px;
+			}
+			h2 {
+				font-size: 1.4rem;
+			}
+			h3 {
+				font-size: 1.2rem;
+			}
+			.stats-row {
+				grid-template-columns: 1fr;
+				gap: 14px;
+			}
+			.timeline-row {
+				flex-direction: column;
+				gap: 5px;
+			}
+			.timeline-time {
+				min-width: auto;
+			}
+			.logo h1 {
+				font-size: 1.2rem;
+			}
+		}
+
+		html {
+			scroll-behavior: smooth;
+			scroll-padding-top: 80px;
+		}
+	</style>
+</head>
+<body>
+
+	<div id="preloader">
+		<div class="loader"></div>
+	</div>
+
+	<header>
+		<div class="container header-content">
+			<div class="logo">
+				<h1>Чистое дыхание</h1>
+				<p>проект о вреде курения</p>
+			</div>
+			<button class="menu-toggle" id="menuToggle">
+				<span></span><span></span><span></span>
+			</button>
+			<nav>
+				<ul id="navMenu">
+					<li><a href="#intro" class="nav-link active">Введение</a></li>
+					<li><a href="#chemistry" class="nav-link">Химсостав дыма</a></li>
+					<li><a href="#harm" class="nav-link">Влияние на организм</a></li>
+					<li><a href="#stats" class="nav-link">Статистика</a></li>
+					<li><a href="#quit" class="nav-link">Как бросить курить</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<div class="container">
+
+		<section id="intro" class="page">
+			<h2>Введение</h2>
+			<p>Курение табака — одна из самых серьёзных и предотвратимых угроз здоровью. Ежегодно от болезней, связанных с курением, в мире умирает более 8 миллионов человек. Табачный дым содержит более 7000 химических веществ, из которых около 70 вызывают рак.</p>
+			<p><strong>Цель проекта:</strong> изучить влияние табачного дыма на организм человека и разработать практические рекомендации по профилактике курения и отказу от привычки.</p>
+			<div class="stats-row">
+				<div class="stat-item">
+					<div class="stat-number">7000+</div>
+					<div class="stat-label">химических веществ</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">70</div>
+					<div class="stat-label">канцерогенов</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">8 млн</div>
+					<div class="stat-label">смертей в год</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="chemistry" class="page">
+			<h2>Химический состав табачного дыма</h2>
+			<div class="info-card">
+				<h4>Никотин</h4>
+				<p>Вызывает сильную зависимость. Сужает сосуды, повышает давление и пульс. Сильный нейротоксин.</p>
+			</div>
+			<div class="info-card">
+				<h4>Смолы</h4>
+				<p>Оседают в лёгких, содержат канцерогены (бензпирен, нитрозамины), повреждают ДНК клеток.</p>
+			</div>
+			<div class="info-card">
+				<h4>Угарный газ (CO)</h4>
+				<p>Связывается с гемоглобином в 200 раз активнее кислорода, вызывая хроническое кислородное голодание всех органов.</p>
+			</div>
+			<div class="info-card">
+				<h4>Тяжёлые металлы</h4>
+				<p>Кадмий, свинец, мышьяк, никель накапливаются в организме и вызывают хроническое отравление.</p>
+			</div>
+		</section>
+
+		<section id="harm" class="page">
+			<h2>Патогенное воздействие на организм</h2>
+			<h3>Дыхательная система</h3>
+			<p>Хронический бронхит курильщика, эмфизема лёгких, рак лёгких (85-90% случаев связано с курением).</p>
+			<h3>Сердечно-сосудистая система</h3>
+			<p>Спазм сосудов, атеросклероз, инфаркты, инсульты, гипертония.</p>
+			<h3>Пассивное курение</h3>
+			<p>Дым от сигарет даже опаснее вдыхаемого курильщиком. У некурящих повышается риск рака лёгких на 30%, болезней сердца на 25%. У детей — астма, отиты, синдром внезапной смерти.</p>
+		</section>
+
+		<section id="stats" class="page">
+			<h2>Статистика</h2>
+			<div class="stats-row">
+				<div class="stat-item">
+					<div class="stat-number">50%</div>
+					<div class="stat-label">курильщиков умирают от болезней, вызванных табаком</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">1,2 млн</div>
+					<div class="stat-label">смертей в год от пассивного курения</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">23x</div>
+					<div class="stat-label">выше риск рака лёгких у курящих мужчин</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">10-15 лет</div>
+					<div class="stat-label">потеря продолжительности жизни</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number">17%</div>
+					<div class="stat-label">смертей в России связано с курением</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="quit" class="page">
+			<h2>Как бросить курить</h2>
+			<h3>Методы отказа</h3>
+			<div class="info-card">
+				<h4>Резкий отказ</h4>
+				<p>Выбор даты и полное прекращение. Рекомендуется при сильной мотивации.</p>
+			</div>
+			<div class="info-card">
+				<h4>Постепенное снижение</h4>
+				<p>Сокращение количества сигарет в день. Подходит для курильщиков с большим стажем.</p>
+			</div>
+			<div class="info-card">
+				<h4>Никотинзаместительная терапия</h4>
+				<p>Пластыри, жевательные резинки. Повышает шансы на успех в 1,5-2 раза.</p>
+			</div>
+
+			<h3>10 шагов к жизни без сигарет</h3>
+			<ul class="step-list">
+				<li>Прими решение и назначь дату отказа</li>
+				<li>Выяви свои триггеры (когда хочется курить)</li>
+				<li>Сообщи близким и попроси поддержки</li>
+				<li>Убери всё, что напоминает о курении</li>
+				<li>Пей больше воды, займи руки</li>
+				<li>При остром желании — подожди 10 минут</li>
+				<li>Избегай компаний, где курят</li>
+				<li>Замени привычку на спорт или хобби</li>
+				<li>Награждай себя (откладывай деньги на подарок)</li>
+				<li>Помни: одна сигарета вернёт зависимость</li>
+			</ul>
+
+			<h3>Что происходит после отказа</h3>
+			<div class="timeline">
+				<div class="timeline-row">
+					<span class="timeline-time">20 минут</span>
+					<span>Пульс и давление приходят в норму</span>
+				</div>
+				<div class="timeline-row">
+					<span class="timeline-time">12 часов</span>
+					<span>Уровень угарного газа в крови падает</span>
+				</div>
+				<div class="timeline-row">
+					<span class="timeline-time">2-12 недель</span>
+					<span>Улучшается кровообращение</span>
+				</div>
+				<div class="timeline-row">
+					<span class="timeline-time">1 месяц</span>
+					<span>Исчезает кашель, легче дышать</span>
+				</div>
+				<div class="timeline-row">
+					<span class="timeline-time">1 год</span>
+					<span>Риск инфаркта снижается вдвое</span>
+				</div>
+				<div class="timeline-row">
+					<span class="timeline-time">10 лет</span>
+					<span>Риск рака лёгких снижается вдвое</span>
+				</div>
+			</div>
+
+			<div class="info-card">
+				<h4>Важно</h4>
+				<p>Если не получилось с первого раза — не отчаивайтесь. Многие бросают только с 3-4 попытки. Обратитесь к врачу, существуют препараты, облегчающие отказ.</p>
+			</div>
+		</section>
+	</div>
+
+	<footer>
+		<div class="container">
+			<p>Проект «Чистое дыхание» — исследование вреда табачного дыма</p>
+			<p>© 2026</p>
+		</div>
+	</footer>
+
+	<script>
+		(function() {
+			const preloader = document.getElementById('preloader');
+			setTimeout(() => {
+				if (preloader) preloader.classList.add('hidden');
+			}, 700);
+
+			const navLinks = document.querySelectorAll('.nav-link');
+			const menuToggle = document.getElementById('menuToggle');
+			const navMenu = document.getElementById('navMenu');
+			const bodyEl = document.body;
+
+			function updateActiveSection() {
+				const sections = document.querySelectorAll('.page');
+				const scrollPos = window.scrollY + 120;
+				let currentId = '';
+				sections.forEach(section => {
+					const top = section.offsetTop;
+					const bottom = top + section.offsetHeight;
+					if (scrollPos >= top && scrollPos < bottom) {
+						currentId = section.id;
+					}
+				});
+				navLinks.forEach(link => {
+					link.classList.remove('active');
+					if (link.getAttribute('href') === `#${currentId}`) {
+						link.classList.add('active');
+					}
+				});
+			}
+
+			navLinks.forEach(link => {
+				link.addEventListener('click', function(e) {
+					e.preventDefault();
+					const targetId = this.getAttribute('href');
+					const target = document.querySelector(targetId);
+					if (target) {
+						window.scrollTo({ top: target.offsetTop - 85, behavior: 'smooth' });
+						if (window.innerWidth <= 900) {
+							navMenu.classList.remove('active');
+							menuToggle.classList.remove('active');
+							bodyEl.classList.remove('menu-open');
+						}
+					}
+				});
+			});
+
+			if (menuToggle) {
+				menuToggle.addEventListener('click', function(e) {
+					e.stopPropagation();
+					navMenu.classList.toggle('active');
+					this.classList.toggle('active');
+					if (navMenu.classList.contains('active')) {
+						bodyEl.classList.add('menu-open');
+					} else {
+						bodyEl.classList.remove('menu-open');
+					}
+				});
+			}
+
+			document.addEventListener('click', function(e) {
+				if (!e.target.closest('nav') && !e.target.closest('.menu-toggle')) {
+					if (navMenu) navMenu.classList.remove('active');
+					if (menuToggle) menuToggle.classList.remove('active');
+					bodyEl.classList.remove('menu-open');
+				}
+			});
+
+			window.addEventListener('scroll', function() {
+				updateActiveSection();
+			});
+
+			window.addEventListener('resize', function() {
+				if (window.innerWidth > 900) {
+					if (navMenu) navMenu.classList.remove('active');
+					if (menuToggle) menuToggle.classList.remove('active');
+					bodyEl.classList.remove('menu-open');
+				}
+				updateActiveSection();
+			});
+
+			updateActiveSection();
+		})();
+	</script>
+</body>
+</html>
